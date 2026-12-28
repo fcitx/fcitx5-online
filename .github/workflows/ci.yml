@@ -74,12 +74,10 @@ jobs:
           curl -LO --output-dir cache https://github.com/fcitx-contrib/fcitx5-config-vue/releases/download/latest/fcitx5-config-vue.tgz
           npm i -g pnpm@12.5.1
           pnpm i
-          npx playwright install
-          npx playwright install-deps
+          node node_modules/@playwright/test/cli.js install --with-deps
 
       - name: Test
-        run: |
-          pnpm run test
+        run: node node_modules/@playwright/test/cli.js test --browser all
 
   release:
     if: ${{ github.ref == 'refs/heads/master' || inputs.testing == true }}
